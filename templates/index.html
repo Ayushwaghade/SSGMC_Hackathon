@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Engineers Hub</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <div class="logo">
+          <i class="fas fa-cog logo-icon"></i>
+          <span>Engineers Hub</span>
+        </div>
+        <div class="nav-links">
+          <a href="#home" class="active" aria-label="Go to Home"
+            ><i class="fas fa-home"></i> Home</a
+          >
+          <button
+            class="login-btn"
+            href=""
+            onclick="window.location.href='/colleges'"
+            aria-label="Explore Colleges"
+          >
+            <i class="fas fa-university"></i> Colleges
+          </button>
+          <a href="#predictions" aria-label="View Predictions"
+            ><i class="fas fa-chart-line"></i> Predictions</a
+          >
+
+          <a href="#jobs" aria-label="Find Jobs"
+            ><i class="fas fa-briefcase"></i> Jobs</a
+          >
+          <button
+            class="login-btn"
+            onclick="window.location.href='/chatbot'"
+            aria-label="Explore Colleges"
+          >
+            <i class="fas fa-university"></i> Chatbot
+          </button>
+        </div>
+        <div class="auth-buttons">
+          <a class="login-btn" href="/login">Login </a>
+          <button class="signup-btn" onclick="window.location.href='/signup'">
+            Sign Up
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-content">
+        <h1>Your Gateway to Engineering Excellence</h1>
+        <p>
+          Discover opportunities, analyze trends, and shape your engineering
+          future
+        </p>
+        <div class="search-container">
+          <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input
+              type="text"
+              name="search"
+              placeholder="Search colleges, courses, or jobs..."
+            />
+            <select name="category">
+              <option value="all">All Categories</option>
+              <option value="colleges">Colleges</option>
+              <option value="jobs">Jobs</option>
+            </select>
+            <button class="search-btn">Search</button>
+          </div>
+        </div>
+      </div>
+    </header>
+    <section class="stats-section">
+      <div class="container">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <i class="user-graduate"></i>
+            <h3>500+</h3>
+            <p>Top Colleges</p>
+          </div>
+          <div class="stat-card">
+            <i class="briefcase"></i>
+            <h3>50,000+</h3>
+            <p>Job Opportunities</p>
+          </div>
+          <div class="stat-card">
+            <i class="users"></i>
+            <h3>1M+</h3>
+            <p>Active Users</p>
+          </div>
+          <div class="stat-card">
+            <i class="handshake"></i>
+            <h3>2000+</h3>
+            <p>Corporate Partners</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="colleges-section" id="colleges">
+      <div class="container">
+        <h2>Engineering Colleges</h2>
+        <div class="college-cards" id="collegeContainer">
+          <!-- Dynamic college cards will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <section class="predictions-section" id="predictions">
+      <div class="container">
+        <h2>Predictions</h2>
+        <p>Prediction results will appear here soon.</p>
+      </div>
+    </section>
+
+    <section class="jobs-section" id="jobs">
+      <div class="container">
+        <h2>Latest Job Opportunities</h2>
+        <div class="job-cards" id="jobContainer">
+          <!-- Dynamic job listings will be loaded here -->
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h3>Engineers Hub</h3>
+            <p>
+              Your one-stop platform for engineering education and career
+              guidance.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h3>Quick Links</h3>
+            <ul>
+              <li><a href="#about">About Us</a></li>
+              <li><a href="#contact">Contact</a></li>
+              <li><a href="#privacy">Privacy Policy</a></li>
+              <li><a href="#terms">Terms of Service</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h3>Connect With Us</h3>
+            <div class="social-links">
+              <a href="#" aria-label="LinkedIn"><i class="linkedin"></i></a>
+              <a href="#" aria-label="Twitter"><i class="twitter"></i></a>
+              <a href="#" aria-label="Facebook"><i class="facebook"></i></a>
+              <a href="#" aria-label="Instagram"><i class="instagram"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Engineers Hub. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

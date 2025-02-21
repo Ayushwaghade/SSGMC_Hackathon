@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Job Prediction</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        width: 50%;
+        margin: 50px auto;
+        background: white;
+        padding: 20px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+      }
+      select,
+      input {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 20px;
+        background-color: #2980b9;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #1c598a;
+      }
+      .results {
+        margin-top: 20px;
+        padding: 10px;
+        background: #ecf0f1;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Job Prediction</h2>
+      <label for="city">City:</label>
+      <input list="cityList" id="city" placeholder="Type to search..." />
+      <datalist id="cityList"></datalist>
+
+      <label for="category1">Your Branch:</label>
+      <input
+        list="category1List"
+        id="category1"
+        placeholder="Type to search..."
+      />
+      <datalist id="category1List"></datalist>
+
+      <label for="category2">Preferred Category:</label>
+      <input
+        list="category2List"
+        id="category2"
+        placeholder="Type to search..."
+      />
+      <datalist id="category2List"></datalist>
+
+      <label for="jobType">Job Type:</label>
+      <select id="jobType">
+        <option value="">Select Job Type</option>
+        <option value="All">All</option>
+        <option value="Full-Time">Full-Time</option>
+        <option value="Part-Time">Part-Time</option>
+        <option value="Internship">Internship</option>
+        <option value="Contract">Contract</option>
+        <option value="Commission">Commission</option>
+        <option value="walk-in">walk-in</option>
+        <option value="Volunteer">Volunteer</option>
+        <option value="null">null</option>
+      </select>
+
+      <button id="predictJobBtn">Predict Job</button>
+      <p
+        id="predictionResult"
+        style="font-weight: bold; text-align: center; margin-top: 10px"
+      ></p>
+
+      <!-- <button onclick="searchJobs()">Search</button> -->
+
+      <div class="results" id="results">
+        <h3>Results:</h3>
+        <div id="jobOutput"></div>
+      </div>
+    </div>
+
+    <script>
+      const cities = [
+        "Abohar",
+        "Administrative Building",
+        "Agra",
+        "Ahmadnagar",
+        "Ahmedabad",
+        "Ahmedabad Thaltej Road",
+        "Airoli",
+        "Akola",
+        "Aligarh",
+        "Allahabad",
+        "Alleppey",
+        "Alwal",
+        "Alwar",
+        "Ambasamudram",
+        "Amreli",
+        "Amritsar",
+        "Andheri",
+        "Andhra Pradesh",
+        "Andra",
+        "Angamali",
+        "Ankleshwar",
+        "Anna Nagar",
+        "Annur",
+        "Ariyalur",
+        "Arumbakkam",
+        "Asansol",
+        "Assam",
+        "Assam Tribune",
+        "Aurangabad",
+        "Badarpur",
+        "Baddi",
+        "Badgam",
+        "Bahadurgarh",
+        "Ballia",
+        "Baner",
+        "Bangalore Urban",
+        "Baramati",
+        "Barasat",
+        "Bareilly",
+        "Barmer",
+        "Batala City",
+        "Belgaum",
+        "Bengaluru",
+        "Bhagalpur",
+        "Bhajan Pura",
+        "Bharuch",
+        "Bhavnagar",
+        "Bhayandar",
+        "Bhilai",
+        "Bhiwadi",
+        "Bhiwandi",
+        "Bhopal",
+        "Bhubaneshwar",
+        "Bidar",
+        "Bilaspur",
+        "Bishnah",
+        "Bokaro",
+        "Borivali",
+        "Burnihat",
+        "Calangute",
+        "Calicut",
+        "Cannanore",
+        "Chandigarh",
+        "Changanacheri",
+        "Chengalpattu Bus Stand",
+        "Chennai",
+        "Cherthala",
+        "Chhindwara",
+        "Chikmagalur",
+        "Chittaurgarh",
+        "Coimbatore",
+        "Coimbatore South",
+        "Cortalim",
+        "Cuddalore",
+        "Cuttack",
+        "Dadra",
+        "Dahej",
+        "Dalhousie",
+        "Daman",
+        "Darjeeling Bazar",
+        "Dausa",
+        "Dehlon",
+        "Dehra Dun",
+        "Dehradun Ho",
+        "Delhi",
+        "Deoria",
+        "Dewas",
+        "Dhamtari",
+        "Dhanbad",
+        "Dharampur",
+        "Dharmapuri",
+        "Dharuhera",
+        "Dharwad",
+        "Dhule",
+        "Dilsukhnagar",
+        "Dindigul",
+        "Dombivli",
+        "Dumka",
+        "Durg",
+        "Durgapur",
+        "Dwarka",
+        "Edapalli",
+        "Ernakulam",
+        "Erode",
+        "Faridabad",
+        "Fort",
+        "Gandhidham",
+        "Gandhinagar",
+        "Ganganagar",
+        "Gautam Budh Nagar",
+        "Ghaziabad",
+        "Giddarbaha",
+        "Goa",
+        "Gondia",
+        "Gorakhpur",
+        "Greater Kailash Ii",
+        "Greater Noida",
+        "Green Park Market",
+        "Guduru",
+        "Gujrat",
+        "Gurgaon",
+        "Gurgaon H O",
+        "Gurgaon Road",
+        "Guruvayur",
+        "Guwahati",
+        "Gwalior",
+        "Hadapsar",
+        "Haldwani",
+        "Haridwar",
+        "Haryana",
+        "Hassan",
+        "Hauz Khas",
+        "Himachal Pradesh",
+        "Hinjewadi",
+        "Hisar",
+        "Hoshiarpur",
+        "Hoskote",
+        "Hosur",
+        "Howrah",
+        "Hubli",
+        "Hyderabad",
+        "Inderlok",
+        "India",
+        "Indore",
+        "Indore City",
+        "Irungattukottai",
+        "J P Nagar",
+        "Jagadhri",
+        "Jagdalpur",
+        "Jaipur",
+        "Jajpur",
+        "Jalandhar",
+        "Jalandhar City H O",
+        "Jalna",
+        "Jalor",
+        "Jalpaiguri",
+        "Jammu",
+        "Jamnagar",
+        "Jamshedpur",
+        "Janakpuri Block C",
+        "Jasola",
+        "Jeewan Park",
+        "Jhagadia",
+        "Jharkhand",
+        "Jharsuguda",
+        "Jigani",
+        "Jodhpur",
+        "Jorhat",
+        "Joypur",
+        "Junagadh",
+        "Kallakurichi",
+        "Kalyan",
+        "Kalyan Nagar",
+        "Kalyani Nagar",
+        "Kanayannur",
+        "Kanchipuram",
+        "Kanjurmarg",
+        "Kannangad",
+        "Kanpur",
+        "Karad",
+        "Karaikkudi",
+        "Karkal",
+        "Karnal",
+        "Karnataka",
+        "Karur",
+        "Kawai",
+        "Kayankulam",
+        "Keelkattalai",
+        "Kendraparha",
+        "Kerala",
+        "Khandagiri",
+        "Khanna",
+        "Kharadi",
+        "Kharagpur",
+        "Kharar",
+        "Kharghar",
+        "Khatima",
+        "Kishangarh",
+        "Kizhake Chalakudi",
+        "Kochi",
+        "Kolhapur",
+        "Kolkata",
+        "Kollam",
+        "Kota",
+        "Kotkapura",
+        "Kottayam",
+        "Kunnamkulam",
+        "Kurnool",
+        "Lajpat Nagar",
+        "Landran",
+        "Latur",
+        "Lonavale",
+        "Lucknow",
+        "Ludhiana",
+        "Ludhiana East",
+        "Madgaon",
+        "Madhepura",
+        "Madhubani",
+        "Madhya Pradesh",
+        "Madukkarai",
+        "Madurai",
+        "Mahabaleshwar",
+        "Mahad",
+        "Maharashtra",
+        "Mahe",
+        "Mahemdavad",
+        "Majorda",
+        "Malappuram",
+        "Maldah",
+        "Manchar",
+        "Mandi Gobindgarh",
+        "Mandsaur",
+        "Manesar",
+        "Mangalore",
+        "Manjeri",
+        "Marakkanam",
+        "Marathahalli",
+        "Market",
+        "Mathura",
+        "Mavelikara",
+        "Mayur Vihar",
+        "Medinipur",
+        "Meerut",
+        "Mira Road",
+        "Mohali",
+        "Mohali Sas Nagar",
+        "Moradabad",
+        "Morbi",
+        "Morinda",
+        "Moti Nagar",
+        "Mukundnagar",
+        "Mulmula",
+        "Mulund",
+        "Mumbai",
+        "Munnar",
+        "Muvattupuzha",
+        "Muzaffarnagar",
+        "Muzaffarpur",
+        "Mysore",
+        "Nagercoil",
+        "Nagloi",
+        "Nagpur",
+        "Nalukettu BO",
+        "Namakkal",
+        "Namchi",
+        "Nanded",
+        "Nangloi Jat",
+        "Narayangaon",
+        "Nashik",
+        "Navi Mumbai",
+        "Nellore",
+        "New Delhi",
+        "Noida",
+        "North Industrial Area",
+        "Nuvem",
+        "Odhav",
+        "Old Begumpet",
+        "Orissa",
+        "Palakkad district",
+        "Palam",
+        "Palghar",
+        "Palghat",
+        "Panaji",
+        "Panchgani",
+        "Panchkula",
+        "Panvel",
+        "Parbhani",
+        "Patancheru",
+        "Patel Nagar",
+        "Path",
+        "Pathanamthitta",
+        "Patiala",
+        "Patna",
+        "Pattambi",
+        "Pernem",
+        "Perumbavoor",
+        "Perundurai",
+        "Phagwara",
+        "Phalta",
+        "PimpriChinchwad",
+        "Pitampura",
+        "Porbandar",
+        "Porvorim",
+        "Powai",
+        "Puducherry",
+        "Pudukkottai",
+        "Pudur",
+        "Pune",
+        "Punjab",
+        "Puruliya",
+        "Raichur",
+        "Raipur",
+        "Raisen H O",
+        "Rajahmundry",
+        "Rajajinagar",
+        "Rajasthan",
+        "Rajasthan University",
+        "Rajkot",
+        "Ramanattukara",
+        "Ramgarh",
+        "Ranchi",
+        "Ranjangaon",
+        "Rasipuram",
+        "Raurkela",
+        "Remote",
+        "Rohtak",
+        "Rupnarayanpur",
+        "Saharanpur",
+        "Sahibzada Ajit Singh Nagar",
+        "Saket",
+        "Salem",
+        "Sambalpur",
+        "Sanand",
+        "Sanghol",
+        "Sangli",
+        "Santarpur",
+        "Satara",
+        "Satna",
+        "Secunderabad",
+        "Shahapur",
+        "Shiliguri",
+        "Shimoga",
+        "Shoolagiri",
+        "Siddipet",
+        "Sillod",
+        "Simga",
+        "Singhbhum",
+        "Sirsa",
+        "Solapur",
+        "Sonipat",
+        "Srinagar",
+        "Sriperumbudur",
+        "Subhash Nagar",
+        "Subrahmanya",
+        "Sukma",
+        "Surat",
+        "Surguja",
+        "Suriapet",
+        "Taliparamba",
+        "Tamil Nadu",
+        "Tamilnadu",
+        "Tanuku",
+        "Taramani",
+        "Tardeo",
+        "Tenkasi",
+        "Thalassery",
+        "Thane",
+        "Thanjavur",
+        "The Rutu Estate",
+        "Thiruvananthapuram",
+        "Tiruchchirappalli",
+        "Tirunelveli",
+        "Tiruppur",
+        "Tiruvalla",
+        "Todupulai",
+        "Tollygunge",
+        "Trichur",
+        "Udagamandalam",
+        "Udaipur",
+        "Ujjain",
+        "Umargam",
+        "University",
+        "Unnao",
+        "Uttar Pradesh",
+        "Uttarkashi",
+        "Vadodara",
+        "Vaghodia",
+        "Valia",
+        "Vapi",
+        "Varanasi",
+        "Vasai",
+        "Vasant Kunj",
+        "Vellore",
+        "Verna",
+        "Vijayawada",
+        "Vikhroli",
+        "Visakhapatnam",
+        "Vizianagaram",
+        "Vrindavan",
+        "Warangal",
+        "Wayanad",
+        "Worli",
+        "Yamunanagar",
+        "Yavatmal",
+        "Zirakpur",
+      ];
+
+      const categories = [
+        "Accounting",
+        "Admin",
+        "Advertising",
+        "Agriculture",
+        "Architecture",
+        "Arts",
+        "Automation",
+        "Bank",
+        "Bpo",
+        "Computer",
+        "Construction",
+        "Consultant",
+        "Customer+Service",
+        "Education",
+        "Electrical",
+        "Electronics",
+        "Energy",
+        "Engineering",
+        "Facilities",
+        "Finance",
+        "Food+Service",
+        "Fresher",
+        "Government",
+        "Healthcare",
+        "Hospitality",
+        "Human+Resources",
+        "IT",
+        "Insurance",
+        "Internet",
+        "Law+Enforcement",
+        "Legal",
+        "Loans",
+        "Logistics",
+        "Management",
+        "Manufacturing",
+        "Marketing",
+        "Mechanical",
+        "Medical",
+        "Networking",
+        "PR",
+        "Part time",
+        "Pharmaceutical",
+        "Publishing",
+        "Real+Estate",
+        "Recruitment",
+        "Restaurant",
+        "Retail",
+        "Sales",
+        "Scientific",
+        "Security",
+        "Services",
+        "Social+Media",
+        "Teacher",
+        "Telecommunication",
+        "Training",
+        "Transportation",
+        "Travel",
+        "Volunteering",
+      ];
+
+      function filterOptions(inputId, datalistId, optionsArray) {
+        const input = document.getElementById(inputId).value.toLowerCase();
+        const datalist = document.getElementById(datalistId);
+        datalist.innerHTML = "";
+
+        optionsArray
+          .filter((option) => option.toLowerCase().startsWith(input))
+          .forEach((filteredOption) => {
+            let optionElement = document.createElement("option");
+            optionElement.value = filteredOption;
+            datalist.appendChild(optionElement);
+          });
+      }
+
+      document
+        .getElementById("city")
+        .addEventListener("input", () =>
+          filterOptions("city", "cityList", cities)
+        );
+      document
+        .getElementById("category1")
+        .addEventListener("input", () =>
+          filterOptions("category1", "category1List", categories)
+        );
+      document
+        .getElementById("category2")
+        .addEventListener("input", () =>
+          filterOptions("category2", "category2List", categories)
+        );
+
+      document
+        .getElementById("predictJobBtn")
+        .addEventListener("click", function () {
+          const city = document.getElementById("city").value.trim();
+          const branch = document.getElementById("category1").value.trim();
+          const category = document.getElementById("category2").value.trim();
+
+          if (!city || !branch || !category) {
+            alert("Please fill in all fields!");
+            return;
+          }
+
+          fetch("/predict_job", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              city: city,
+              branch: branch,
+              category: category,
+            }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.error) {
+                document.getElementById("predictionResult").textContent =
+                  data.error;
+              } else {
+                document.getElementById("predictionResult").innerHTML = `
+                <p><strong>Matching Jobs Found:</strong> ${data.job_count}</p>
+                <p><strong>Top Job Titles:</strong> ${data.job_titles.join(
+                  ", "
+                )}</p>
+                <p><strong>Companies:</strong> ${data.company_names.join(
+                  ", "
+                )}</p>
+                <p><strong>Sample Job Descriptions:</strong> ${data.job_descriptions.join(
+                  ", "
+                )}</p>
+            `;
+              }
+            })
+            .catch((error) =>
+              console.error("Error fetching job predictions:", error)
+            );
+        });
+
+      function searchJobs() {
+        let city = document.getElementById("city").value;
+        let category1 = document.getElementById("category1").value;
+        let category2 = document.getElementById("category2").value;
+
+        fetch("/search_jobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ city, category1, category2 }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            let output = `<p>Total job opportunities: ${data.job_count}</p>`;
+            if (data.job_count > 0) {
+              output +=
+                "<h4>Job Titles:</h4><ul>" +
+                data.job_titles.map((job) => `<li>${job}</li>`).join("") +
+                "</ul>";
+              output +=
+                "<h4>Job Descriptions:</h4><ul>" +
+                data.job_descriptions
+                  .map((desc) => `<li>${desc}</li>`)
+                  .join("") +
+                "</ul>";
+              output +=
+                "<h4>Company Names:</h4><ul>" +
+                data.company_names
+                  .map((company) => `<li>${company}</li>`)
+                  .join("") +
+                "</ul>";
+            }
+            document.getElementById("jobOutput").innerHTML = output;
+          });
+      }
+    </script>
+  </body>
+</html>

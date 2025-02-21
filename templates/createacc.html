@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account</title>
+    <style>
+      body {
+        font-family: "Roboto", sans-serif;
+        background: linear-gradient(135deg, #e0eff2, #36b4ea);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      .form-container {
+        background: rgba(255, 255, 255, 0.95);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        width: 80%;
+        max-width: 900px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+
+      h2 {
+        grid-column: span 2;
+        text-align: center;
+        color: rgba(37, 99, 235, 0.9);
+        margin-bottom: 20px;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        margin-bottom: 5px;
+        color: rgba(37, 99, 235, 0.9);
+      }
+
+      input,
+      select {
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #b0bec5;
+        transition: border-color 0.3s;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      input:focus,
+      select:focus {
+        border-color: rgba(37, 99, 235, 0.9);
+        outline: none;
+      }
+
+      button {
+        grid-column: span 2;
+        background-color: rgba(37, 99, 235, 0.9);
+        color: white;
+        border: none;
+        padding: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background-color 0.3s, transform 0.2s;
+        font-size: 16px;
+        margin-top: 20px;
+      }
+
+      button:hover {
+        background-color: rgba(25, 85, 195, 0.9);
+        transform: translateY(-2px);
+      }
+
+      .error {
+        grid-column: span 2;
+        color: red;
+        text-align: center;
+      }
+
+      .popup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        z-index: 10;
+        animation: popupIn 0.5s ease-in-out;
+      }
+
+      .popup h3 {
+        text-align: center;
+        color: rgba(37, 99, 235, 0.9);
+      }
+
+      .overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        z-index: 5;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <h2>Create Account</h2>
+      <div class="error" id="errorMessage"></div>
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" name="email" id="email" required />
+      </div>
+      <div class="form-group">
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required />
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" required />
+      </div>
+      <div class="form-group">
+        <label for="confirm-password">Confirm Password</label>
+        <input type="password" id="confirm-password" required />
+      </div>
+      <div class="form-group">
+        <label for="role">Select Role</label>
+        <select id="role" required>
+          <option value="" disabled selected>Select your role</option>
+          <option value="student">Student</option>
+          <option value="jobseeker">Job Seeker</option>
+        </select>
+      </div>
+      <button id="createAccount">Create Account</button>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+    <div class="popup" id="popup">
+      <h3>Success!</h3>
+      <p>Your account has been created.</p>
+      <button id="closePopup">Close</button>
+    </div>
+
+    <script>
+      document
+        .getElementById("createAccount")
+        .addEventListener("click", async function () {
+          const formData = new FormData();
+          formData.append("email", document.getElementById("email").value);
+          formData.append("phone", document.getElementById("phone").value);
+          formData.append(
+            "password",
+            document.getElementById("password").value
+          );
+          formData.append("role", document.getElementById("role").value);
+
+          const response = await fetch("/signup", {
+            method: "POST",
+            body: formData,
+          });
+
+          const data = await response.json();
+          if (data.success) {
+            document.getElementById("overlay").style.display = "block";
+            document.getElementById("popup").style.display = "block";
+          } else {
+            document.getElementById("errorMessage").innerText = data.error;
+          }
+        });
+
+      document
+        .getElementById("closePopup")
+        .addEventListener("click", function () {
+          document.getElementById("overlay").style.display = "none";
+          document.getElementById("popup").style.display = "none";
+        });
+    </script>
+  </body>
+</html>

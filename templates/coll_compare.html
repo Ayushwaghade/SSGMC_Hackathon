@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>College Comparison</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f4f4;
+        margin: 0;
+        padding: 0;
+      }
+      .container {
+        width: 60%;
+        margin: 50px auto;
+        background: white;
+        padding: 20px;
+        box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        border-radius: 10px;
+      }
+      h2 {
+        text-align: center;
+        color: #2c3e50;
+      }
+      label {
+        font-weight: bold;
+        display: block;
+        margin-top: 10px;
+      }
+      select {
+        width: 100%;
+        padding: 10px;
+        margin-top: 5px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      button {
+        width: 100%;
+        padding: 10px;
+        margin-top: 20px;
+        background-color: #2980b9;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+      }
+      button:hover {
+        background-color: #1c598a;
+      }
+      .results {
+        margin-top: 20px;
+        padding: 10px;
+        background: #ecf0f1;
+        border-radius: 5px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+      th,
+      td {
+        border: 1px solid #ccc;
+        padding: 10px;
+        text-align: left;
+      }
+      th {
+        background-color: #2c3e50;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>College Comparison</h2>
+      <label for="college1">Select First College:</label>
+      <select id="college1">
+        <option value="">Select College</option>
+        <option value="Vishwakarma Institute of Technology">
+          Vishwakarma Institute of Technology
+        </option>
+        <option value="Sinhgad College of Engineering">
+          Sinhgad College of Engineering
+        </option>
+        <option value="Army Institute of Technology">
+          Army Institute of Technology
+        </option>
+        <option value="SCTR's Pune Institute of Computer Technology">
+          SCTR's Pune Institute of Computer Technology
+        </option>
+        <!-- Add college options dynamically -->
+      </select>
+
+      <label for="college2">Select Second College:</label>
+      <select id="college2">
+        <option value="">Select College</option>
+        <option value="Vishwakarma Institute of Technology">
+          Vishwakarma Institute of Technology
+        </option>
+        <option value="Sinhgad College of Engineering">
+          Sinhgad College of Engineering
+        </option>
+        <option value="Army Institute of Technology">
+          Army Institute of Technology
+        </option>
+        <option value="SCTR's Pune Institute of Computer Technology">
+          SCTR's Pune Institute of Computer Technology
+        </option>
+        <!-- Add college options dynamically -->
+      </select>
+
+      <button onclick="compareColleges()">Compare</button>
+
+      <div class="results" id="results">
+        <h3>Comparison Results:</h3>
+        <table id="comparisonTable">
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th>College 1</th>
+              <th>College 2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Comparison data will be inserted here -->
+          </tbody>
+        </table>
+        <div id="recommendation"></div>
+      </div>
+    </div>
+
+    <script>
+      function compareColleges() {
+        let college1 = document.getElementById("college1").value;
+        let college2 = document.getElementById("college2").value;
+
+        fetch("/compare_colleges", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ college1, college2 }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.error) {
+              document.querySelector(
+                "#comparisonTable tbody"
+              ).innerHTML = `<tr><td colspan="3">${data.error}</td></tr>`;
+              return;
+            }
+
+            let colleges = data.comparison;
+            if (colleges.length < 2) {
+              document.querySelector(
+                "#comparisonTable tbody"
+              ).innerHTML = `<tr><td colspan="3">Data not available for both colleges.</td></tr>`;
+              return;
+            }
+
+            let tableBody = "";
+            let fields = [
+              "College Name",
+              "Rating",
+              "Facilities",
+              "Average Fees",
+              "Campus Size",
+              "Total Faculty",
+              "College Type",
+            ];
+
+            fields.forEach((field) => {
+              let value1 = colleges[0][field] || "N/A";
+              let value2 = colleges[1][field] || "N/A";
+              tableBody += `<tr><td>${field}</td><td>${value1}</td><td>${value2}</td></tr>`;
+            });
+
+            document.querySelector("#comparisonTable tbody").innerHTML =
+              tableBody;
+            document.getElementById(
+              "recommendation"
+            ).innerHTML = `<h4>Recommended College: ${data.better_college}</h4>`;
+          })
+          .catch((error) => console.error("Error:", error));
+      }
+    </script>
+  </body>
+</html>

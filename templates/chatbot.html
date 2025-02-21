@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gigibot- a "Genius Guide".</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --secondary-color: #1e40af;
+        --accent-color: #3b82f6;
+        --text-color: #1f2937;
+        --light-gray: #f3f4f6;
+        --white: #ffffff;
+        --success-color: #10b981;
+        --warning-color: #f59e0b;
+      }
+      body {
+        font-family: "Arial", sans-serif;
+        /* background: linear-gradient(to right, #ffffff, #544e96, #24243e); */
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .chat-container {
+        width: 90%;
+        max-width: 500px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 15px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      #chat-box {
+        height: 300px;
+        overflow-y: auto;
+        padding: 10px;
+        text-align: left;
+        border-radius: 5px;
+        background: rgba(255, 255, 255, 0.2);
+        box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.3);
+        margin-bottom: 20px;
+        animation: slideIn 0.5s ease-in-out;
+        flex-grow: 1;
+      }
+      .user-message {
+        color: #00ff00;
+        margin: 5px 0;
+        padding: 5px;
+        border-radius: 5px;
+        background: rgba(0, 255, 0, 0.2);
+      }
+      .bot-message {
+        color: #0040ff;
+        margin: 5px 0;
+        padding: 5px;
+        border-radius: 5px;
+        background: rgba(255, 215, 0, 0.2);
+      }
+      input[type="text"] {
+        padding: 10px;
+        border-radius: 5px;
+        border: 1px solid #ccc;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+      }
+      input[type="text"]:focus {
+        border-color: #ffd700;
+        outline: none;
+      }
+      button {
+        padding: 10px;
+        border-radius: 5px;
+        border: none;
+        background: #4015c1;
+        color: #333;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      button:hover {
+        background: #ffc107;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes slideIn {
+        from {
+          transform: translateY(20px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+      .cursor-trail {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background: rgba(255, 0, 0, 0.7);
+        border-radius: 50%;
+        pointer-events: none;
+        transition: transform 0.1s ease;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="chat-container">
+      <h1>Gigibot</h1>
+      <div id="chat-box"></div>
+      <input type="text" id="user-input" placeholder="Type your message..." />
+      <button onclick="sendMessage()">Send</button>
+    </div>
+
+    <div class="cursor-trail" id="cursor-trail"></div>
+
+    <script>
+      const cursorTrail = document.getElementById("cursor-trail");
+
+      document.addEventListener("mousemove", (e) => {
+        cursorTrail.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+      });
+
+      function sendMessage() {
+        let userInput = document.getElementById("user-input").value;
+        if (userInput) {
+          const chatBox = document.getElementById("chat-box");
+          chatBox.innerHTML += `<div class="user-message">${userInput}</div>`;
+          document.getElementById("user-input").value = ""; // Clear input field
+
+          // Simulate bot response
+          setTimeout(() => {
+            chatBox.innerHTML += `<div class="bot-message">Bot: You said "${userInput}"</div>`;
+            chatBox.scrollTop = chatBox.scrollHeight; // Scroll to the bottom
+          }, 1000);
+
+          chatBox.scrollTop = chatBox.scrollHeight; // Scroll to the bottom
+        }
+      }
+    </script>
+  </body>
+</html>
